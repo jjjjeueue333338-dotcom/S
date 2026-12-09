@@ -1,0 +1,11 @@
+#!/bin/sh
+if [ -n "$JAVA_HOME" ] ; then
+    JAVACMD="$JAVA_HOME/bin/java"
+else
+    JAVACMD="java"
+fi
+if [ -n "$GRADLE_OPTS" ] ; then
+    JAVACMD="$JAVACMD $GRADLE_OPTS"
+fi
+CLASSPATH=$APP_HOME/gradle/wrapper/gradle-wrapper.jar
+exec "$JAVACMD" "$CLASSPATH" org.gradle.wrapper.GradleWrapperMain "$@"
